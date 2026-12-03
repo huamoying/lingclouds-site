@@ -1,0 +1,48 @@
+{
+  "name": "凌云科技终端有限公司",
+  "short_name": "凌云科技",
+  "description": "凌云科技终端有限公司官网：信息技术、人工智能与智能终端软件。",
+  "lang": "zh-CN",
+  "dir": "ltr",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#05070a",
+  "theme_color": "#05070a",
+  "categories": [
+    "business",
+    "technology"
+  ],
+  "icons": [
+    {
+      "src": "/assets/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/assets/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/assets/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "地震专区",
+      "short_name": "地震专区",
+      "url": "/quake/"
+    },
+    {
+      "name": "下载安装包",
+      "short_name": "下载",
+      "url": "/quake/#download"
+    }
+  ]
+}

@@ -1,0 +1,9 @@
+User-agent: *
+Allow: /
+Disallow: /forum/?r=admin
+Disallow: /forum/api.php
+Disallow: /forum/app/
+Disallow: /forum/data/
+Disallow: /forum/sql/
+
+Sitemap: https://lingclouds.dpdns.org/sitemap.xml

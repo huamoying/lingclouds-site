@@ -1,0 +1,486 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>凌云科技终端有限公司 · 信息技术 / AI / 科技</title>
+<meta name="description" content="凌云科技终端有限公司：做信息技术、人工智能与智能终端软件。本地算力、可解释算法、可验证交付。">
+<link rel="canonical" href="https://lingclouds.dpdns.org/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="凌云科技">
+<meta property="og:title" content="凌云科技终端有限公司 · 信息技术 / AI / 科技">
+<meta property="og:description" content="凌云科技终端有限公司：做信息技术、人工智能与智能终端软件。">
+<meta property="og:url" content="https://lingclouds.dpdns.org/">
+<meta property="og:image" content="https://lingclouds.dpdns.org/assets/icon-512.png">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="/assets/icon.png">
+<link rel="manifest" href="/manifest.json">
+<meta name="theme-color" content="#05070a">
+<meta name="application-name" content="凌云科技">
+<style>
+:root{
+  --bg:#05070a; --bg-2:#080b10;
+  --panel:rgba(255,255,255,.035); --panel-2:rgba(255,255,255,.06);
+  --line:rgba(255,255,255,.09); --line-2:rgba(255,255,255,.16);
+  --txt:#eef2f7; --dim:#9aa6b4; --dim-2:#66707d;
+  --red:#ff3b47; --blue:#3d9bff; --green:#42d17c;
+  --mono:"SF Mono",ui-monospace,Consolas,"JetBrains Mono",monospace;
+  --ease:cubic-bezier(.16,.84,.24,1);
+}
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{scroll-behavior:smooth}
+body{background:var(--bg); color:var(--txt); font-family:system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;
+  -webkit-font-smoothing:antialiased; overflow-x:hidden; line-height:1.6}
+a{color:inherit; text-decoration:none}
+img{display:block; max-width:100%}
+.wrap{width:min(1160px,92vw); margin:0 auto}
+
+body::before{content:""; position:fixed; inset:0; z-index:-2; pointer-events:none;
+  background:
+    radial-gradient(70% 55% at 85% -10%,rgba(61,155,255,.16),transparent 60%),
+    radial-gradient(60% 50% at 10% 5%,rgba(255,59,71,.13),transparent 62%),
+    linear-gradient(180deg,#05070a,#070a0f 45%,#05070a)}
+body::after{content:""; position:fixed; inset:0; z-index:-1; pointer-events:none; opacity:.45;
+  background-image:linear-gradient(rgba(255,255,255,.045) 1px,transparent 1px),
+                  linear-gradient(90deg,rgba(255,255,255,.045) 1px,transparent 1px);
+  background-size:64px 64px;
+  mask-image:radial-gradient(80% 70% at 50% 0%,#000 20%,transparent 78%)}
+
+/* ===== 顶部触发条 + 下滑导航 ===== */
+#peek{position:fixed; top:0; left:0; right:0; height:16px; z-index:40}
+#dock{position:fixed; top:0; left:0; right:0; z-index:35; padding:14px 0;
+  transform:translateY(-118%); transition:transform .5s var(--ease), opacity .4s;
+  background:rgba(6,8,12,.9); backdrop-filter:blur(20px);
+  border-bottom:1px solid var(--line-2); box-shadow:0 30px 80px -40px #000; opacity:0}
+#dock.show{transform:translateY(0); opacity:1}
+#dock .row{display:flex; align-items:center; gap:14px}
+#dock .brand{display:flex; align-items:center; gap:10px}
+#dock .brand img{width:28px;height:28px}
+#dock .brand b{font-size:14px; letter-spacing:-.01em}
+#dock .brand span{font-family:var(--mono); font-size:9.5px; color:var(--dim-2); letter-spacing:.16em}
+#dock .links{display:flex; gap:6px; margin-left:auto; font-size:13px; color:var(--dim); flex-wrap:wrap}
+#dock .links a{padding:8px 14px; border-radius:999px; border:1px solid transparent; transition:color .25s,background .25s,border-color .25s}
+#dock .links a:hover{color:#fff; background:rgba(255,255,255,.06); border-color:var(--line)}
+#dock .links a.hot{color:#fff; border-color:rgba(255,59,71,.5); background:rgba(255,59,71,.12)}
+#dock .cta{padding:9px 16px; border-radius:999px; font-size:12.5px; font-weight:600;
+  background:linear-gradient(180deg,rgba(255,80,90,.92),rgba(230,40,55,.92)); border:1px solid rgba(255,120,128,.45);
+  transition:transform .3s var(--ease),box-shadow .3s}
+#dock .cta:hover{transform:translateY(-1px); box-shadow:0 10px 28px rgba(255,59,71,.3)}
+#dockHint{position:fixed; top:8px; left:50%; transform:translateX(-50%); z-index:34;
+  font-family:var(--mono); font-size:10px; letter-spacing:.16em; color:rgba(255,255,255,.42);
+  padding:6px 14px; border-radius:999px; pointer-events:none; transition:opacity .4s; background:rgba(5,7,10,.86); border:1px solid rgba(255,255,255,.12); backdrop-filter:blur(12px)}
+#dockHint.hide{opacity:0}
+
+/* ===== Hero ===== */
+header{position:relative; padding:150px 0 100px; overflow:hidden}
+.kicker{display:inline-flex; align-items:center; gap:9px; padding:8px 15px; border-radius:999px; font-family:var(--mono);
+  font-size:11px; letter-spacing:.14em; color:#c9d3df; border:1px solid var(--line); background:rgba(255,255,255,.04)}
+.kicker i{width:6px;height:6px;border-radius:50%; background:var(--red); box-shadow:0 0 0 4px rgba(255,59,71,.18); animation:beat 1.6s infinite}
+@keyframes beat{50%{opacity:.35; transform:scale(.8)}}
+h1{margin-top:30px; font-size:clamp(36px,6vw,80px); line-height:1.05; letter-spacing:-.045em; font-weight:800}
+h1 em{font-style:normal; color:var(--red)}
+h1 .thin{color:rgba(255,255,255,.42); font-weight:600}
+.lede{margin-top:26px; max-width:660px; font-size:clamp(14.5px,1.5vw,17px); line-height:1.95; color:var(--dim)}
+.lede b{color:#fff; font-weight:600}
+.tagline{margin-top:32px; display:flex; gap:10px; flex-wrap:wrap; font-family:var(--mono); font-size:11.5px; letter-spacing:.1em; color:var(--dim)}
+.tagline span{padding:7px 13px; border-radius:999px; border:1px solid var(--line); background:rgba(255,255,255,.04)}
+.wave{position:absolute; left:0; right:0; bottom:0; height:170px; opacity:.5; pointer-events:none;
+  mask-image:linear-gradient(180deg,transparent,#000 30%,#000 60%,transparent)}
+.wave svg{width:100%; height:100%}
+
+section{padding:100px 0; position:relative}
+.sec-head{display:flex; align-items:flex-end; gap:24px; flex-wrap:wrap; margin-bottom:44px}
+.sec-kicker{font-family:var(--mono); font-size:11px; letter-spacing:.2em; color:var(--dim-2); padding-bottom:8px}
+h2{font-size:clamp(25px,3.3vw,42px); line-height:1.16; letter-spacing:-.03em}
+h2 em{font-style:normal; color:rgba(255,255,255,.45)}
+.sub{margin-top:14px; max-width:620px; font-size:13.5px; line-height:1.95; color:var(--dim)}
+
+/* ===== 专区 ===== */
+.zone{display:grid; grid-template-columns:1.15fr .85fr; gap:40px; align-items:center}
+.zone-card{position:relative; border-radius:22px; border:1px solid rgba(255,59,71,.28); overflow:hidden;
+  background:linear-gradient(140deg,rgba(255,59,71,.16),rgba(61,155,255,.10) 55%,rgba(255,255,255,.03)); padding:30px 28px}
+.zone-card .tag{display:inline-flex; align-items:center; gap:7px; font-family:var(--mono); font-size:10px; letter-spacing:.16em;
+  color:#ffb3b8; padding:5px 10px; border-radius:999px; border:1px solid rgba(255,59,71,.35); background:rgba(255,59,71,.12)}
+.zone-card h3{margin-top:16px; font-size:22px; letter-spacing:-.02em}
+.zone-card p{margin-top:12px; font-size:12.8px; line-height:1.9; color:#cfd8e3}
+.zone-card .go{display:inline-flex; align-items:center; gap:9px; margin-top:22px; padding:12px 20px; border-radius:12px;
+  font-size:13.5px; font-weight:600; background:linear-gradient(180deg,rgba(255,80,90,.95),rgba(230,40,55,.95));
+  border:1px solid rgba(255,120,128,.45); transition:transform .3s var(--ease),box-shadow .3s}
+.zone-card .go:hover{transform:translateX(3px); box-shadow:0 14px 34px -12px rgba(255,59,71,.6)}
+.zone-side{display:flex; flex-direction:column; gap:14px}
+.mini{padding:20px 22px; border-radius:16px; border:1px solid var(--line); background:rgba(255,255,255,.04);
+  display:flex; align-items:center; gap:14px; transition:border-color .3s,background .3s}
+.mini:hover{border-color:rgba(255,255,255,.22); background:rgba(255,255,255,.07)}
+.mini .k{font-family:var(--mono); font-size:10px; color:var(--dim-2); letter-spacing:.14em}
+.mini b{display:block; margin-top:4px; font-size:13.5px}
+.mini small{display:block; margin-top:5px; font-size:11.5px; color:var(--dim-2)}
+.mini .arr{margin-left:auto; font-family:var(--mono); color:var(--dim-2); font-size:12px}
+
+/* ===== 业务 ===== */
+.cards{display:grid; grid-template-columns:repeat(3,1fr); gap:18px}
+.card{position:relative; padding:28px 24px 30px; border-radius:20px; border:1px solid var(--line);
+  background:linear-gradient(160deg,rgba(255,255,255,.06),rgba(255,255,255,.02)); transition:border-color .4s,transform .4s var(--ease)}
+.card:hover{border-color:rgba(255,255,255,.22); transform:translateY(-4px)}
+.card .num{position:absolute; right:20px; top:16px; font-family:var(--mono); font-size:11px; color:var(--dim-2)}
+.card .ico{width:38px;height:38px;border-radius:11px; display:grid; place-items:center; margin-bottom:16px;
+  background:rgba(61,155,255,.12); border:1px solid rgba(61,155,255,.24); color:#9fc7ff; font-family:var(--mono); font-size:12px}
+.card:nth-child(1) .ico{background:rgba(255,59,71,.12); border-color:rgba(255,59,71,.26); color:#ff9aa1}
+.card:nth-child(3) .ico{background:rgba(66,209,124,.12); border-color:rgba(66,209,124,.24); color:#8ce8b4}
+.card h3{font-size:15.5px}
+.card p{margin-top:11px; font-size:12.5px; line-height:1.9; color:var(--dim)}
+
+/* ===== 原则 ===== */
+.principles{border-top:1px solid var(--line); border-bottom:1px solid var(--line)}
+.pr-list{display:grid; grid-template-columns:repeat(2,1fr)}
+.pr{padding:32px 28px; border-right:1px solid var(--line); border-bottom:1px solid var(--line)}
+.pr:nth-child(2n){border-right:none}
+.pr:last-child,.pr:nth-last-child(2){border-bottom:none}
+.pr .idx{font-family:var(--mono); font-size:11px; letter-spacing:.18em; color:var(--red)}
+.pr h3{margin-top:9px; font-size:16px}
+.pr p{margin-top:9px; font-size:12.5px; line-height:1.9; color:var(--dim)}
+
+/* ===== 历程 ===== */
+.timeline{display:flex; flex-direction:column; margin-top:4px}
+.tl{position:relative; padding:24px 0 24px 44px; border-left:1px solid var(--line)}
+.tl::before{content:""; position:absolute; left:-5px; top:30px; width:9px;height:9px; border-radius:50%; background:var(--red); box-shadow:0 0 0 5px rgba(255,59,71,.12)}
+.tl:last-child{border-left-color:transparent}
+.tl .stage{font-family:var(--mono); font-size:10.5px; letter-spacing:.18em; color:var(--dim-2)}
+.tl h3{margin-top:6px; font-size:15px}
+.tl p{margin-top:6px; font-size:12.5px; line-height:1.85; color:var(--dim); max-width:640px}
+
+/* ===== 联系 ===== */
+.contact{padding-bottom:120px}
+.ct-box{padding:42px 38px; border-radius:24px; border:1px solid rgba(255,255,255,.14);
+  background:linear-gradient(130deg,rgba(255,59,71,.10),rgba(61,155,255,.08) 55%,rgba(255,255,255,.03))}
+.ct-box h2{font-size:clamp(23px,3vw,34px)}
+.ct-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:24px; margin-top:30px}
+.ct-item b{display:block; font-family:var(--mono); font-size:10.5px; letter-spacing:.16em; color:var(--dim-2); text-transform:uppercase}
+.ct-item p{margin-top:8px; font-size:13px; color:#dfe7f0; word-break:break-all}
+.ct-note{margin-top:28px; padding-top:20px; border-top:1px solid rgba(255,255,255,.12); font-size:11.5px; line-height:1.9; color:var(--dim-2)}
+
+footer{padding:44px 0 60px; border-top:1px solid var(--line); font-size:12px; color:var(--dim-2)}
+footer .row{display:flex; justify-content:space-between; gap:18px; flex-wrap:wrap; align-items:center}
+footer a{text-decoration:underline; text-underline-offset:3px}
+footer a:hover{color:#fff}
+
+.reveal{opacity:0; transform:translateY(22px); transition:opacity .8s var(--ease),transform .8s var(--ease)}
+.reveal.in{opacity:1; transform:none}
+
+@media (max-width:1000px){
+  .cards{grid-template-columns:1fr}
+  .pr-list{grid-template-columns:1fr}
+  .pr{border-right:none}
+  .pr:nth-last-child(2){border-bottom:1px solid var(--line)}
+  .zone{grid-template-columns:1fr; gap:26px}
+  .ct-grid{grid-template-columns:1fr; gap:18px}
+  header{padding:120px 0 70px}
+  section{padding:74px 0}
+  #dock .links{gap:2px; font-size:12px}
+  #dock .links a{padding:7px 10px}
+}
+@media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none} *{animation:none!important}}
+</style>
+</head>
+<body>
+
+<div id="peek"></div>
+<div id="dockHint">↑ 鼠标移到顶部唤出导航</div>
+
+<nav id="dock">
+  <div class="wrap row">
+    <a class="brand" href="/">
+      <img src="/assets/icon.png" alt="凌云科技">
+      <b>凌云科技终端有限公司</b>
+      <span>LINGCLOUDS</span>
+    </a>
+    <div class="links">
+      <a href="#business">关于我们</a>
+      <a href="/quake/" class="hot">地震专区</a>
+      <a href="/forum/" class="hot">社区论坛</a>
+      <a href="/quake/#download">下载</a>
+      <a href="#principles">原则</a>
+      <a href="#timeline">历程</a>
+      <a href="#contact">联系</a>
+    </div>
+    <a class="cta" href="/quake/">进入地震专区</a>
+  </div>
+</nav>
+
+<header>
+  <div class="wrap">
+    <div class="kicker reveal"><i></i>LINGCLOUDS · 信息技术 / AI / 科技</div>
+    <h1 class="reveal" data-d="1">把<span class="thin">不确定</span>变成<br><em>可执行的一秒</em></h1>
+    <p class="lede reveal" data-d="2">
+      <b>凌云科技终端有限公司</b>做信息技术、人工智能与智能终端软件。
+      不交付演示，只交付能装上、能打开、能核对的东西——安装包有签名、有哈希，算法断了网也跑得完。
+    </p>
+    <div class="tagline reveal" data-d="3">
+      <span>INFORMATION TECHNOLOGY</span><span>ARTIFICIAL INTELLIGENCE</span><span>TERMINAL SOFTWARE</span>
+    </div>
+  </div>
+  <div class="wave">
+    <svg viewBox="0 0 1440 180" preserveAspectRatio="none">
+      <path d="M0,120 C120,60 200,150 320,110 C440,70 520,160 640,120 C760,80 840,150 960,110 C1080,70 1200,150 1440,100" fill="none" stroke="rgba(61,155,255,.55)" stroke-width="1.4"/>
+      <path d="M0,140 C160,100 240,170 400,130 C560,90 640,165 800,125 C960,85 1080,160 1440,120" fill="none" stroke="rgba(255,59,71,.45)" stroke-width="1.2"/>
+    </svg>
+  </div>
+</header>
+
+<!-- 专区 -->
+<section id="zones">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div>
+        <div class="sec-kicker">ZONES</div>
+        <h2>专区入口<em>· 我们在做的产品</em></h2>
+        <p class="sub">公司按产品线划分专区，每个专区是一套独立站点，同一个域名下直达。</p>
+      </div>
+    </div>
+    <div class="zone">
+      <div class="zone-card reveal">
+        <span class="tag">SEISMIC ZONE · 已上线</span>
+        <h3>地震专区</h3>
+        <p>四色地震预警终端：直连中国地震台网目录，用震中距与震级在本地解算预估烈度，红 / 橙 / 黄 / 蓝分级报警，横波到达前争取几秒到几十秒。Windows 桌面版可下载安装，安卓与 iOS 免安装直接添加到桌面。</p>
+        <a class="go" href="/quake/">进入地震专区 →</a>
+      </div>
+      <div class="zone-side reveal" data-d="1">
+        <a class="mini" href="/quake/#download">
+          <div><div class="k">DOWNLOAD</div><b>下载安装包</b><small>Windows 10 / 11 x64 · EXE 与绿色版</small></div>
+          <span class="arr">→</span>
+        </a>
+        <a class="mini" href="/quake/#faq">
+          <div><div class="k">FAQ</div><b>常见问题</b><small>证书、数据源、四色判定</small></div>
+          <span class="arr">→</span>
+        </a>
+        <div class="mini">
+          <div><div class="k">MORE ZONES</div><b>更多专区</b><small>技术在研，上线后在此挂出</small></div>
+          <span class="arr">·</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="zone" style="margin-top:34px">
+      <div class="zone-card reveal">
+        <span class="tag">COMMUNITY ZONE · 已上线</span>
+        <h3>社区论坛</h3>
+        <p>凌云社区：手机号 / 邮箱验证码 / 微信 / QQ 四种方式登录，支持图文与视频发帖。发帖带频次限制与关键词巡查，违规内容当场拦截。认证体系为蓝色 / 黄色 / 红色三档，认证名称由官方后台统一授予，普通用户看不到管理入口。</p>
+        <a class="go" href="/forum/">进入社区论坛 →</a>
+      </div>
+      <div class="zone-side reveal" data-d="1">
+        <a class="mini" href="/forum/">
+          <div><div class="k">COMMUNITY</div><b>浏览帖子</b><small>图文 / 视频 · 手机端优先</small></div>
+          <span class="arr">→</span>
+        </a>
+        <a class="mini" href="/forum/">
+          <div><div class="k">JOIN</div><b>登录 / 注册</b><small>验证码、微信、QQ</small></div>
+          <span class="arr">→</span>
+        </a>
+        <div class="mini">
+          <div><div class="k">RULES</div><b>社区规范</b><small>违规词拦截 · 人工复核</small></div>
+          <span class="arr">·</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 业务 -->
+<section id="business">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div>
+        <div class="sec-kicker">BUSINESS</div>
+        <h2>三件事，<em>做到能交付为止</em></h2>
+        <p class="sub">业务集中在信息技术、人工智能与科技产品三条线上，彼此衔接：底层是系统与安全，中间是算法与模型，最上层是用户真正会用的终端。</p>
+      </div>
+    </div>
+    <div class="cards">
+      <div class="card reveal">
+        <div class="num">01</div>
+        <div class="ico">IT</div>
+        <h3>信息技术服务</h3>
+        <p>系统与网络、服务器与部署、终端环境治理。从域名解析、证书与签发链路，到 Windows / Linux 上的安装包、签名与版本管理，按工程标准交付。</p>
+      </div>
+      <div class="card reveal" data-d="1">
+        <div class="num">02</div>
+        <div class="ico">AI</div>
+        <h3>人工智能</h3>
+        <p>把模型与算法落到具体场景：本地推理、可解释的判定链路、离线可用的轻量模型。先保证算得出来、说得清为什么，再谈规模。</p>
+      </div>
+      <div class="card reveal" data-d="2">
+        <div class="num">03</div>
+        <div class="ico">APP</div>
+        <h3>科技产品与终端</h3>
+        <p>面向真实使用的桌面与移动端产品：桌面安装包、绿色版、浏览器可直接安装的轻应用。产品自带数据源与告警，不套壳。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 原则 -->
+<section id="principles" class="principles">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div>
+        <div class="sec-kicker">PRINCIPLES</div>
+        <h2>四条原则，<em>写进产品里</em></h2>
+      </div>
+    </div>
+    <div class="pr-list">
+      <div class="pr reveal">
+        <div class="idx">P / 01</div>
+        <h3>数据尽量留在本地</h3>
+        <p>能在本机算完的就在本机算完：位置、配置、缓存落在用户自己的磁盘目录，不写系统盘，不上传到看不见的服务器。</p>
+      </div>
+      <div class="pr reveal" data-d="1">
+        <div class="idx">P / 02</div>
+        <h3>算法必须能解释</h3>
+        <p>每个结论都能拆回公式：输入是什么、参数从哪来、为什么是这个等级。用户看到的颜色，背后是一段可以复算的过程。</p>
+      </div>
+      <div class="pr reveal" data-d="2">
+        <div class="idx">P / 03</div>
+        <h3>发布物必须可验证</h3>
+        <p>安装包公开 SHA-256，程序带代码签名证书，公钥随包提供。想核对就核对，不看「官方保证」四个字。</p>
+      </div>
+      <div class="pr reveal" data-d="3">
+        <div class="idx">P / 04</div>
+        <h3>不夸大能力边界</h3>
+        <p>辅助工具就是辅助工具。自研提醒不等于官方预警，页面上明写哪些是估算、哪些以官方发布为准。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 历程 -->
+<section id="timeline">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div>
+        <div class="sec-kicker">MILESTONES</div>
+        <h2>从算法到<em>可下载的产品</em></h2>
+      </div>
+    </div>
+    <div class="timeline">
+      <div class="tl reveal">
+        <div class="stage">STAGE 01</div>
+        <h3>确定判定链路</h3>
+        <p>用震级定出 7 度圈半径，再按 3.2 倍、10 倍推出橙圈与黄圈，最终以预估烈度落档到四色。公式公开，任何人都能复算。</p>
+      </div>
+      <div class="tl reveal" data-d="1">
+        <div class="stage">STAGE 02</div>
+        <h3>桌面终端 v1.0.0</h3>
+        <p>Electron 桌面端：置顶弹窗、四段报警音（固定 20 秒）、托盘常驻、数据源可自定义；配置与数据全部落在 D 盘。</p>
+      </div>
+      <div class="tl reveal" data-d="2">
+        <div class="stage">STAGE 03</div>
+        <h3>安装包与签名</h3>
+        <p>自签代码签名证书、NSIS 安装程序（安装引导带线条动效）、公开哈希与证书公钥，形成可验证的分发链路。</p>
+      </div>
+      <div class="tl reveal" data-d="3">
+        <div class="stage">STAGE 04</div>
+        <h3>官网与移动端</h3>
+        <p>公司官网独立域名上线，按产品线拆出专区分支；安卓与 iOS 通过「添加到主屏幕」直接全屏使用。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 联系 -->
+<section id="contact" class="contact">
+  <div class="wrap">
+    <div class="ct-box reveal">
+      <div class="sec-kicker">CONTACT</div>
+      <h2>有事<em>直接说</em></h2>
+      <div class="ct-grid">
+        <div class="ct-item"><b>Company</b><p>凌云科技终端有限公司</p></div>
+        <div class="ct-item"><b>Official Site</b><p>lingclouds.dpdns.org</p></div>
+        <div class="ct-item"><b>Business</b><p>信息技术 · 人工智能 · 科技产品</p></div>
+      </div>
+      <div class="ct-note">本站为公司主站；产品线以专区形式挂在同一域名下，目前已上线「地震专区」<a href="/quake/" style="text-decoration:underline">/quake/</a> 与「社区论坛」<a href="/forum/" style="text-decoration:underline">/forum/</a>。</div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap row">
+    <span>© 2026 凌云科技终端有限公司 · 保留所有权利</span>
+    <span><a href="/quake/">地震专区</a> · <a href="/forum/">社区论坛</a> · <a href="/quake/#download">下载</a> · <a href="#contact">联系</a></span>
+  </div>
+</footer>
+
+<script>
+(function(){
+"use strict";
+var dock=document.getElementById("dock"), hint=document.getElementById("dockHint");
+var reduce=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+var hideTimer=null, shown=false;
+
+function show(){
+  clearTimeout(hideTimer);
+  if(shown) return;
+  shown=true; dock.classList.add("show"); if(hint) hint.classList.add("hide");
+}
+function hide(delay){
+  clearTimeout(hideTimer);
+  hideTimer=setTimeout(function(){ shown=false; dock.classList.remove("show"); if(hint) hint.classList.remove("hide"); }, delay||260);
+}
+
+document.addEventListener("mousemove", function(e){
+  if(e.clientY <= 70){ show(); }
+  else if(e.clientY > 132){ hide(300); }
+});
+document.addEventListener("mouseleave", function(){ hide(400); });
+window.addEventListener("scroll", function(){ if(window.scrollY>130){ if(hint) hint.classList.add("hide"); } if(window.scrollY>220 && shown && lastY < window.scrollY){ hide(200); } lastY=window.scrollY; }, {passive:true});
+var lastY=0;
+
+dock.addEventListener("mouseenter", show);
+dock.addEventListener("mouseleave", function(){ hide(320); });
+
+/* 触屏：点顶部细条唤出/收起 */
+document.getElementById("peek").addEventListener("click", function(){
+  if(shown){ hide(0); } else { show(); }
+});
+document.getElementById("peek").addEventListener("touchstart", function(){
+  if(!shown) show();
+}, {passive:true});
+
+/* 平滑锚点 */
+document.querySelectorAll('a[href^="#"]').forEach(function(a){
+  a.addEventListener("click", function(ev){
+    var id=a.getAttribute("href");
+    if(id.length<2) return;
+    var el=document.querySelector(id);
+    if(!el) return;
+    ev.preventDefault();
+    var top=el.getBoundingClientRect().top+window.scrollY-20;
+    window.scrollTo({top:top, behavior: reduce?"auto":"smooth"});
+    hide(0);
+  });
+});
+
+/* 滚动出现 */
+var nodes=[].slice.call(document.querySelectorAll(".reveal"));
+if(reduce || !("IntersectionObserver" in window)){
+  nodes.forEach(function(n){ n.classList.add("in"); });
+} else {
+  var io=new IntersectionObserver(function(entries){
+    entries.forEach(function(en){
+      if(en.isIntersecting){
+        var d=en.target.getAttribute("data-d")||"0";
+        en.target.style.transitionDelay=(parseInt(d,10)*90)+"ms";
+        en.target.classList.add("in");
+        io.unobserve(en.target);
+      }
+    });
+  },{threshold:.15, rootMargin:"0px 0px -8% 0px"});
+  nodes.forEach(function(n){ io.observe(n); });
+}
+
+/* PWA 缓存注册 */
+if("serviceWorker" in navigator && location.protocol==="https:"){
+  window.addEventListener("load", function(){ navigator.serviceWorker.register("/sw.js").catch(function(){}); });
+}
+})();
+</script>
+</body>
+</html>

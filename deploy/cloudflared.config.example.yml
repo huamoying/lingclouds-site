@@ -1,0 +1,15 @@
+# cloudflared 隧道配置示例
+# 用法：把本文件复制为 ~/.cloudflared/config.yml，
+#       并把隧道凭证 json 放到 ~/.cloudflared/（凭证不随仓库发布）。
+# 占位符替换为你自己的：隧道 ID、凭证文件路径、域名。
+
+tunnel: 你的隧道ID
+credentials-file: /home/user/.cloudflared/你的隧道ID.json
+protocol: quic
+
+ingress:
+  - hostname: lingclouds.dpdns.org
+    service: http://127.0.0.1:8088
+  - hostname: www.lingclouds.dpdns.org
+    service: http://127.0.0.1:8088
+  - service: http_status:404

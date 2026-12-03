@@ -1,0 +1,33 @@
+# ---- 凭证 / 隧道密钥（绝不入库，本地自行放置）----
+.cloudflared/
+*.pem
+deploy/cert.pem
+deploy/*credentials*.json
+
+# ---- 运行日志 ----
+*.log
+/tmp/
+/var/log/
+
+# ---- 缓存 / 临时 ----
+__pycache__/
+*.pyc
+.DS_Store
+Thumbs.db
+*.swp
+
+# ---- SQLite 运行时产物（数据库本体 forum.db 入库）----
+forum/data/*.wal
+forum/data/*.shm
+forum/data/*-journal
+
+# ---- 用户上传的头像 / 发帖图片（保留目录结构，忽略实际内容）----
+forum/uploads/*
+!forum/uploads/.gitkeep
+!forum/uploads/avatars/
+!forum/uploads/avatars/.gitkeep
+
+# 说明：
+# · forum/data/forum.db 为已建好表的数据库快照，随仓库一起发布；
+#   若不想把现有账号/帖子随仓库公开，可忽略该文件，首次部署后访问
+#   /forum/init_db.php 会按 forum/sql/schema.sql 自动重建空库。
